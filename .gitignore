@@ -482,3 +482,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Custom ignored files
+Models\Database.cs
+.gitignore
+Database.sql

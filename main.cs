@@ -10,6 +10,8 @@ namespace TraGo
         {
             var authController = new AuthController();
             var redeemController = new RedeemController();
+            var trainController = new TrainController();
+            var bookingController = new BookingController();
             var authView = new AuthView();
 
             while (true)
@@ -40,13 +42,13 @@ namespace TraGo
                     {
                         case Admin:
                             if (choice == "1") authController.ManageUsersByAdmin();
-                            else if (choice == "2") authController.LastStatusMessage = "[INFO] Hubungkan ke TrainController";
+                            else if (choice == "2") trainController.ManageSchedulesByAdmin();
                             else authController.LastStatusMessage = "[INFO] Pilihan tidak valid.";
                             break;
 
                         case Customer customer:
                             if (choice == "1") authController.ManageSelfAccount();
-                            else if (choice == "2") authController.LastStatusMessage = "[INFO] Hubungkan ke BookingController.";
+                            else if (choice == "2") bookingController.SearchAndBook(customer);
                             else if (choice == "3") redeemController.ShowMyTickets(customer);
                             else authController.LastStatusMessage = "[INFO] Pilihan tidak valid.";
                             break;

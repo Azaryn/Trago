@@ -8,7 +8,7 @@ namespace TraGo.Models
         public static Database Instance => _instance.Value;
 
     private readonly string _connectionString =
-        "Host=localhost;Port=5432;Username=postgres;Password=evie789;Database=trago_db";
+        "Host=localhost;Port=5432;Username=postgres;Password=lubia2341;Database=Trago";
 
         private Database() { }
 
