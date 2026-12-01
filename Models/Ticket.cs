@@ -7,7 +7,6 @@ namespace TraGo.Models
         REDEEMED
     }
 
-    // Interface State Pattern
     public interface ITicketState
     {
         TicketStatus Status { get; }
@@ -30,7 +29,6 @@ namespace TraGo.Models
 
         public (bool isSuccess, string message) Redeem(Ticket ticket)
         {
-            // Transisi state dari PAID -> REDEEMED
             ticket.SetState(new RedeemedState());
             return (true, $"[VALID] Boarding diizinkan untuk {ticket.PassengerName} (Kursi {ticket.SeatNumber}). Tiket kini berstatus REDEEMED.");
         }
@@ -46,7 +44,6 @@ namespace TraGo.Models
         }
     }
 
-    // Context Class pada State Pattern
     public class Ticket
     {
         public int Id { get; set; }

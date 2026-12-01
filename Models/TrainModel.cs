@@ -210,7 +210,6 @@ namespace TraGo.Models
                 scheduleId = Convert.ToInt32(cmd.ExecuteScalar());
             }
 
-            // Ambil informasi kelas & jumlah kursi kereta untuk generate schedule_seats
             TrainClass trainClass = TrainClass.Ekonomi;
             int totalSeats = 50;
             const string trainInfoSql = "SELECT class::text, total_seats FROM trains WHERE id = @id;";

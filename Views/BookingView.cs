@@ -12,7 +12,7 @@ namespace TraGo.Views
             Console.WriteLine("\n--- CARI JADWAL & PESAN TIKET KERETA ---");
             _trainView.DisplayScheduleTable(schedules);
 
-            Console.WriteLine("\n1. Cari Jadwal (Filter Stasiun Asal & Tujuan)");
+            Console.WriteLine("\n1. Cari Jadwal Kereta");
             Console.WriteLine("2. Tampilkan Semua Jadwal");
             Console.WriteLine("3. Pesan Tiket");
             Console.WriteLine("0. Kembali");

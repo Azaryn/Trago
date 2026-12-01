@@ -95,7 +95,7 @@ namespace TraGo.Controller
             {
                 _authView.ClearAndBanner();
                 _authView.ShowMessage($"[LOGOUT] Sampai jumpa, {CurrentUser.FullName}.");
-                Thread.Sleep(5000); // Tahan layar selama 5 detik sebelum kembali ke menu utama
+                Thread.Sleep(5000); 
                 CurrentUser = null;
                 LastStatusMessage = null;
             }
@@ -206,7 +206,6 @@ namespace TraGo.Controller
                             break;
                         }
 
-                        // Tampilkan profil user yang dipilih sebelum input perubahan
                         _authView.DisplayUserProfile(targetUser, $"PROFIL USER TERPILIH (ID: {editId})");
 
                         string newName = _authView.PromptInput("\nNama Baru (kosongkan jika tetap): ");
@@ -249,7 +248,6 @@ namespace TraGo.Controller
                             break;
                         }
 
-                        // Tampilkan profil user yang dipilih sebelum konfirmasi hapus
                         _authView.DisplayUserProfile(userToDelete, $"KONFIRMASI HAPUS USER (ID: {delId})");
                         string confirm = _authView.PromptInput("\nYakin ingin menghapus akun ini? (y/n): ");
 

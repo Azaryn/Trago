@@ -8,14 +8,12 @@ namespace TraGo.Controller
         private readonly TicketModel _ticketModel = new();
         private readonly RedeemView _redeemView = new();
 
-        // Menu Customer: Melihat daftar tiket & statusnya
         public void ShowMyTickets(Customer customer)
         {
             var tickets = _ticketModel.GetTicketsByUserId(customer.Id);
             _redeemView.DisplayCustomerTickets(tickets);
         }
 
-        // Menu Gate Officer: Validasi Kode Redeem menggunakan State Pattern
         public void ValidateBoarding(GateOfficer officer)
         {
             string? feedback = null;
@@ -40,10 +38,8 @@ namespace TraGo.Controller
                     continue;
                 }
 
-                // Tampilkan detail tiket yang ditemukan
                 _redeemView.DisplayTicketDetail(ticket);
 
-                // Jika bukan PAID, langsung jalankan state.Redeem() untuk menolak akses (UNPAID / REDEEMED)
                 if (ticket.Status != TicketStatus.PAID)
                 {
                     var (_, rejectMessage) = ticket.ProcessRedeem();
@@ -51,7 +47,6 @@ namespace TraGo.Controller
                     continue;
                 }
 
-                // Jika PAID, minta konfirmasi petugas lalu ubah state ke REDEEMED
                 string confirm = _redeemView.ConfirmBoarding();
                 if (!confirm.Equals("y", StringComparison.OrdinalIgnoreCase))
                 {

@@ -22,7 +22,7 @@ namespace TraGo.Views
             Console.WriteLine("   TRAGO - CLI TRAIN TICKET    ");
             Console.WriteLine("===============================");
             Console.WriteLine("1. Login");
-            Console.WriteLine("2. Register (Customer)");
+            Console.WriteLine("2. Register");
             Console.WriteLine("0. Keluar");
             Console.Write("Pilih menu: ");
             return Console.ReadLine()?.Trim() ?? "";
@@ -59,23 +59,25 @@ namespace TraGo.Views
             {
                 case Admin admin:
                     Console.WriteLine($"=== MENU ADMIN ({admin.FullName} | Stasiun: {admin.StationCode}) ===");
-                    Console.WriteLine("1. Manajemen Akun Pengguna");
-                    Console.WriteLine("2. Kelola Jadwal Kereta (TrainController)");
+                    Console.WriteLine("1. Manajemen Akun");
+                    Console.WriteLine("2. Kelola Jadwal Kereta");
+                    Console.WriteLine("3. Lihat Semua Pemesanan");
                     Console.WriteLine("0. Logout");
                     break;
 
                 case Customer customer:
                     Console.WriteLine($"=== MENU CUSTOMER ({customer.FullName} | NIK: {customer.Nik}) ===");
-                    Console.WriteLine("1. Profil & Manajemen Akun Saya");
-                    Console.WriteLine("2. Cari & Pesan Tiket (TrainController)");
-                    Console.WriteLine("3. Lihat Tiket & Kode Redeem Saya");
+                    Console.WriteLine("1. Profil Saya");
+                    Console.WriteLine("2. Pesan Tiket Kereta");
+                    Console.WriteLine("3. Pembayaran Pesanan");
+                    Console.WriteLine("4. Lihat Tiket Saya");
                     Console.WriteLine("0. Logout");
                     break;
 
                 case GateOfficer officer:
                     Console.WriteLine($"=== MENU GATE OFFICER ({officer.FullName} | Stasiun: {officer.StationCode}) ===");
-                    Console.WriteLine("1. Validasi Boarding (Input Kode Redeem)");
-                    Console.WriteLine("2. Profil & Manajemen Akun Saya");
+                    Console.WriteLine("1. Validasi Boarding");
+                    Console.WriteLine("2. Profil Saya");
                     Console.WriteLine("0. Logout");
                     break;
             }
@@ -99,7 +101,7 @@ namespace TraGo.Views
         public string ShowSelfAccountMenu(User user, string? statusMessage = null)
         {
             ClearAndBanner(statusMessage);
-            DisplayUserProfile(user, "PROFIL & MANAJEMEN AKUN SAYA");
+            DisplayUserProfile(user, "PROFIL SAYA");
 
             Console.WriteLine("\n1. Ubah Nama Lengkap");
             Console.WriteLine("2. Ubah Password");
@@ -108,15 +110,14 @@ namespace TraGo.Views
             return Console.ReadLine()?.Trim() ?? "";
         }
 
-        // Tabel daftar akun selalu tampil live di atas menu Admin
         public string ShowAdminUserMenu(List<User> users, string? statusMessage = null)
         {
             ClearAndBanner(statusMessage);
             Console.WriteLine("--- MANAJEMEN AKUN PENGGUNA (ADMIN) ---");
             DisplayUserList(users);
 
-            Console.WriteLine("\n1. Tambah Akun Petugas (Gate Officer)");
-            Console.WriteLine("2. Ubah Nama / Password Pengguna");
+            Console.WriteLine("\n1. Tambah Akun Petugas ");
+            Console.WriteLine("2. Ubah Nama atau Password Pengguna");
             Console.WriteLine("3. Hapus Akun Pengguna");
             Console.WriteLine("0. Kembali");
             Console.Write("Pilih: ");
@@ -142,7 +143,7 @@ namespace TraGo.Views
 
         public (string username, string password, string fullName, string station) ShowCreateOfficerForm()
         {
-            Console.WriteLine("\n--- TAMBAH PETUGAS (GATE OFFICER) ---");
+            Console.WriteLine("\n--- TAMBAH PETUGAS ---");
             Console.Write("Username Petugas : ");
             string uname = Console.ReadLine()?.Trim() ?? "";
             Console.Write("Password         : ");
